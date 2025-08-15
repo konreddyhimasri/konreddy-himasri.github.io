@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Konreddy Himasri | Portfolio</title>
+    <meta name="description"
+        content="Konreddy Himasri – Data Science & DSA portfolio: projects, internships, skills, certifications, achievements, and contact." />
+    <style>
+        :root {
+            --bg: #f7f7f8;
+            --card: #ffffff;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --primary: #2563eb;
+            --border: #e5e7eb;
+            --shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+            --chip-bg: #eef2ff;
+            --chip-text: #3730a3;
+        }
+
+        html[data-theme="dark"] {
+            --bg: #0b1020;
+            --card: #12172a;
+            --text: #e5e7eb;
+            --muted: #9aa3b2;
+            --primary: #60a5fa;
+            --border: #1f2a44;
+            --shadow: 0 8px 28px rgba(0, 0, 0, 0.4);
+            --chip-bg: #1b2543;
+            --chip-text: #c7d2fe;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        /* Layout */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header / Nav */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(8px);
+            background: color-mix(in srgb, var(--bg) 85%, transparent);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 0;
+        }
+
+        .brand {
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+
+        nav a {
+            color: var(--muted);
+            text-decoration: none;
+            margin: 0 10px;
+            font-weight: 600;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid var(--border);
+            padding: 10px 14px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: var(--text);
+            background: var(--card);
+            box-shadow: var(--shadow);
+        }
+
+        .btn.primary {
+            background: var(--primary);
+            color: white;
+            border-color: transparent;
+        }
+
+        .btn.ghost {
+            background: transparent;
+            box-shadow: none;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 54px 0 22px;
+        }
+
+        .hero-inner {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 26px;
+            align-items: center;
+        }
+
+        .hero h1 {
+            margin: 8px 0 10px;
+            font-size: clamp(28px, 4vw, 40px);
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 18px;
+            margin-bottom: 18px;
+        }
+
+        .pillrow {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 18px 0;
+        }
+
+        .pill {
+            background: var(--chip-bg);
+            color: var(--chip-text);
+            padding: 8px 12px;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .cta-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+
+        .hero-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 18px;
+            box-shadow: var(--shadow);
+        }
+
+        /* Sections */
+        section {
+            padding: 26px 0;
+        }
+
+        h2 {
+            font-size: 22px;
+            margin: 0 0 14px;
+        }
+
+        .section-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 18px;
+            box-shadow: var(--shadow);
+        }
+
+        /* Skills */
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        /* Projects */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .project {
+            border: 1px solid var(--border);
+            background: var(--card);
+            border-radius: 14px;
+            padding: 16px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project h3 {
+            margin: 0 0 6px;
+            font-size: 18px;
+        }
+
+        .project p {
+            margin: 6px 0 10px;
+            color: var(--muted);
+        }
+
+        .stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: auto;
+        }
+
+        .chip {
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: var(--chip-bg);
+            color: var(--chip-text);
+            font-weight: 600;
+            font-size: 12px;
+        }
+
+        .project .links {
+            margin-top: 12px;
+            display: flex;
+            gap: 10px;
+        }
+
+        /* Timeline lists */
+        .list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .item {
+            border: 1px solid var(--border);
+            background: var(--card);
+            border-radius: 12px;
+            padding: 14px;
+            box-shadow: var(--shadow);
+        }
+
+        .item h4 {
+            margin: 0 0 4px;
+        }
+
+        .item .meta {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 26px 0;
+            text-align: center;
+            color: var(--muted);
+        }
+
+        /* Theme toggle */
+        .toggle {
+            cursor: pointer;
+            border: 1px solid var(--border);
+            padding: 8px 12px;
+            border-radius: 12px;
+            background: var(--card);
+        }
+
+        /* Responsive */
+        @media (max-width: 980px) {
+            .hero-inner {
+                grid-template-columns: 1fr;
+            }
+
+            .grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container nav">
+            <div class="brand">Konreddy Himasri</div>
+            <nav>
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#publications">Publications</a>
+                <a href="#projects">Projects</a>
+                <a href="#experience">Experience</a>
+                <a href="#education">Education</a>
+                <a href="#certs">Certifications</a>
+                <a href="#achievements">Achievements</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <button id="themeToggle" class="toggle" aria-label="Toggle theme">🌙</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- HERO -->
+        <section class="hero" id="home">
+            <div class="hero-inner">
+                <div>
+                    <h1>Hi, I'm Himasri Konreddy</h1>
+                    <div class="subtitle">Aspiring Software Developer · Data Science Enthusiast · Final Year CSE @ GCET
+                    </div>
+                    <div class="pillrow">
+                        <span class="pill">Preparing for placements</span>
+                        <span class="pill">Open to Internships & SDE/DS roles</span>
+                    </div>
+                    <div class="cta-row">
+                        <a class="btn primary" href="https://github.com/konreddyhimasri" target="_blank"
+                            rel="noopener">GitHub Profile</a>
+                        <a class="btn" href="#projects">View Projects</a>
+                        <a class="btn" href="#contact">Contact</a>
+                    </div>
+                </div>
+                <div class="hero-card section-card">
+                    <h2 style="margin-top:0">About Me</h2>
+                    <p>
+                        Final-year B.Tech CSE student (CGPA 9.22 till 3-1) passionate about AI/ML, Data Science, and Web
+                        Development. I enjoy building end-to-end projects that solve real problems and explaining
+                        results clearly.
+                    </p>
+                    <div class="cta-row">
+                        <!-- Replace the href below with your Drive resume link or a local file like resume.pdf in the repo -->
+                        <a class="btn" href="https://drive.google.com/drive/folders/1obnvhl0AK7CuX-DMojFCgrFpy1Pk2TGx"
+                            target="_blank" rel="noopener">Download Resume</a>
+                        <a class="btn ghost" href="https://www.linkedin.com/in/konreddy-himasri/" target="_blank"
+                            rel="noopener">LinkedIn</a>
+                        <a class="btn ghost" href="mailto:konreddyhimasri@gmail.com">Email</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS -->
+        <section id="skills">
+            <h2>Skills</h2>
+            <div class="section-card">
+                <div class="chips">
+                    <span class="chip">Python</span>
+                    <span class="chip">Java</span>
+                    <span class="chip">C / C++</span>
+                    <span class="chip">SQL</span>
+                    <span class="chip">HTML</span>
+                    <span class="chip">CSS</span>
+                    <span class="chip">JavaScript</span>
+                    <span class="chip">Flask</span>
+                    <span class="chip">Django</span>
+                    <span class="chip">TensorFlow</span>
+                    <span class="chip">Scikit-learn</span>
+                    <span class="chip">Pandas</span>
+                    <span class="chip">NumPy</span>
+                    <span class="chip">Matplotlib</span>
+                    <span class="chip">MySQL</span>
+                    <span class="chip">Git & GitHub</span>
+                    <span class="chip">NLTK</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- PUBLICATIONS -->
+        <section id="publications">
+            <h2>Publications</h2>
+            <div class="section-card">
+                <ul>
+                    <li>
+                        <strong>Dynamic Liquidity Management: Advancing Scalable and User-Friendly Layer 2 Solutions in
+                            Blockchain</strong><br>
+                        In <em>Integrating Advanced Technologies for Enhanced Security and Efficiency</em> (Engineering
+                        Cyber-Physical Systems and Critical Infrastructures, vol 14), Springer, Cham, 2025.<br>
+                        Authors: Konreddy Himasri, Ayesha, K. Raghu. DOI: <a
+                            href="https://doi.org/10.1007/978-3-031-91798-1_20" target="_blank"
+                            rel="noopener">10.1007/978-3-031-91798-1_20</a>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section id="projects">
+            <h2>Projects</h2>
+            <div class="grid">
+                <!-- NLP / DS -->
+                <article class="project">
+                    <h3><a href="https://github.com/konreddyhimasri/TextSummarization" target="_blank"
+                            rel="noopener">Text Summarization</a></h3>
+                    <p>T5-small based abstractive summarizer using Hugging Face Transformers. Trims long text into
+                        concise, readable summaries.</p>
+                    <div class="stack">
+                        <span class="chip">Python</span><span class="chip">Transformers</span><span
+                            class="chip">T5-small</span><span class="chip">Jupyter</span>
+                    </div>
+                    <div class="links">
+                        <a class="btn" href="https://github.com/konreddyhimasri/TextSummarization" target="_blank"
+                            rel="noopener">Repo</a>
+                    </div>
+                </article>
+
+                <article class="project">
+                    <h3><a href="https://github.com/konreddyhimasri/SentimentAnalysis" target="_blank"
+                            rel="noopener">Sentiment Analysis</a></h3>
+                    <p>Classifies text as Positive / Negative / Neutral with classic ML + NLP preprocessing
+                        (tokenization, vectorization).</p>
+                    <div class="stack">
+                        <span class="chip">Python</span><span class="chip">Scikit-learn</span><span
+                            class="chip">NLTK</span>
+                    </div>
+                    <div class="links">
+                        <a class="btn" href="https://github.com/konreddyhimasri/SentimentAnalysis" target="_blank"
+                            rel="noopener">Repo</a>
+                    </div>
+                </article>
+
+                <!-- Web / Apps -->
+                <article class="project">
+                    <h3><a href="https://github.com/konreddyhimasri/Weather-App" target="_blank" rel="noopener">Weather
+                            App</a></h3>
+                    <p>JS app that fetches and displays real-time weather data via OpenWeather API with a simple UI.</p>
+                    <div class="stack">
+                        <span class="chip">JavaScript</span><span class="chip">OpenWeather</span>
+                    </div>
+                    <div class="links">
+                        <a class="btn" href="https://github.com/konreddyhimasri/Weather-App" target="_blank"
+                            rel="noopener">Repo</a>
+                    </div>
+                </article>
+
+                <article class="project">
+                    <h3><a href="https://github.com/konreddyhimasri/BMI-Calculator" target="_blank" rel="noopener">BMI
+                            Calculator</a></h3>
+                    <p>Python-based BMI calculator made during Oasis Infobyte internship. Instant classification by BMI
+                        ranges.</p>
+                    <div class="stack">
+                        <span class="chip">Python</span><span class="chip">CLI / GUI</span>
+                    </div>
+                    <div class="links">
+                        <a class="btn" href="https://github.com/konreddyhimasri/BMI-Calculator" target="_blank"
+                            rel="noopener">Repo</a>
+                    </div>
+                </article>
+
+                <article class="project">
+                    <h3><a href="https://github.com/konreddyhimasri/Random-Password-Generator" target="_blank"
+                            rel="noopener">Random Password Generator</a></h3>
+                    <p>Configurable password generator with length and character-set options.</p>
+                    <div class="stack">
+                        <span class="chip">Python</span>
+                    </div>
+                    <div class="links">
+                        <a class="btn" href="https://github.com/konreddyhimasri/Random-Password-Generator"
+                            target="_blank" rel="noopener">Repo</a>
+                    </div>
+                </article>
+
+                <!-- Extra projects from README (add links if repos available) -->
+                <article class="project">
+                    <h3>Plant Leaf Disease Detection (IoT + CNN)</h3>
+                    <p>Detects plant diseases from leaf images using CNN; integrates DHT11 & soil moisture sensors for
+                        live monitoring.</p>
+                    <div class="stack">
+                        <span class="chip">TensorFlow</span><span class="chip">OpenCV</span><span
+                            class="chip">Flask</span>
+                    </div>
+                    <!-- <div class="links">
+                        <a class="btn" href="https://drive.google.com/drive/folders/1obnvhl0AK7CuX-DMojFCgrFpy1Pk2TGx"
+                            target="_blank" rel="noopener">View Proof</a>
+                    </div> -->
+                </article>
+
+                <article class="project">
+                    <h3>LinguaBrief – AI Summarization & Translation</h3>
+                    <p>Uploads PDFs/images/text/audio; produces medium summaries and multi-language translations; TTS
+                        for accessibility.</p>
+                    <div class="stack">
+                        <span class="chip">Flask</span><span class="chip">Transformers</span><span
+                            class="chip">OCR</span><span class="chip">React</span>
+                    </div>
+                    <!-- <div class="links">
+                        <a class="btn" href="https://drive.google.com/drive/folders/1obnvhl0AK7CuX-DMojFCgrFpy1Pk2TGx"
+                            target="_blank" rel="noopener">View Proof</a>
+                    </div> -->
+                </article>
+
+
+                <article class="project">
+                    <h3>Food World Billing System (C)</h3>
+                    <p>Terminal-based billing system implementing menus, item selection, and receipt generation.</p>
+                    <div class="stack">
+                        <span class="chip">C</span>
+                    </div>
+                </article>
+
+                <article class="project">
+                    <h3>Snake Game (Java)</h3>
+                    <p>Classic Snake with Java Swing for rendering and keyboard input handling.</p>
+                    <div class="stack">
+                        <span class="chip">Java</span><span class="chip">Swing</span>
+                    </div>
+                </article>
+
+                <article class="project">
+                    <h3>Hangman Game (C / Web)</h3>
+                    <p>Hybrid CLI/Web project showcasing logic design and basic UI skills.</p>
+                    <div class="stack">
+                        <span class="chip">C</span><span class="chip">HTML/CSS</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- EXPERIENCE / INTERNSHIPS -->
+        <section id="experience">
+            <h2>Experience & Internships</h2>
+            <div class="list">
+                <div class="item">
+                    <h4>Cognifyz Technologies – Data Science Intern</h4>
+                    <div class="meta">Mar 2025 – Apr 2025</div>
+                    <p>Built ML models, performed EDA, and communicated insights through visualizations.</p>
+                </div>
+                <div class="item">
+                    <h4>CoderOne – Data Science Intern</h4>
+                    <div class="meta">Dec 2024 – Feb 2025</div>
+                    <p>Worked on Text Summarization & Sentiment Analysis projects.</p>
+                </div>
+                <div class="item">
+                    <h4>Oasis InfoByte – Python Developer Intern</h4>
+                    <div class="meta">May 2024 – Jun 2024</div>
+                    <p>Developed BMI Calculator, Weather App, and Random Password Generator.</p>
+                </div>
+                <div class="item">
+                    <h4>Cantilever – AI/ML Intern</h4>
+                    <div class="meta">May 2024 – Jun 2024</div>
+                    <p>Delivered FuturaFit smart closet organization proof-of-concept.</p>
+                </div>
+                <div class="item">
+                    <h4>EduSkills – AI/ML Student</h4>
+                    <div class="meta">2024</div>
+                    <p>Explored Google AI APIs for image/object detection.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- EDUCATION -->
+        <section id="education">
+            <h2>Education</h2>
+            <div class="list">
+                <div class="item">
+                    <h4>Geethanjali College of Engineering & Technology, Hyderabad – B.Tech CSE</h4>
+                    <div class="meta">CGPA: 9.22 (till 3-1) · Expected Graduation: Jul 2026</div>
+                </div>
+                <div class="item">
+                    <h4>Sri Chaitanya Junior College, Hyderabad</h4>
+                    <div class="meta">Percentage: 98.2%</div>
+                </div>
+                <div class="item">
+                    <h4>Sri Chaitanya High School (CBSE), Hyderabad</h4>
+                    <div class="meta">Percentage: 93%</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CERTIFICATIONS -->
+        <section id="certs">
+            <h2>Certifications</h2>
+            <div class="section-card">
+                <ul>
+                    <li>ServiceNow – Certified System Administrator & Application Developer</li>
+                    <li>Smart Interviews – Smart Coder (DSA)</li>
+                    <li>GUVI – Python Zero to Hero</li>
+                    <li>Oracle Academy – Advanced Java</li>
+                    <li>Internshala – Web Development</li>
+                    <li>Deloitte – Data Analytics (Forage)</li>
+                    <li>Cisco CCNA – Python Essentials & Networking</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ACHIEVEMENTS -->
+        <section id="achievements">
+            <h2>Achievements</h2>
+            <div class="section-card">
+                <ul>
+                    <li>Best Presentation – Biz-Summit 2.0 by Datum Coders (GCET)</li>
+                    <li>Top Performer – Smart Interviews Program</li>
+                    <li>3rd Prize – Academic Excellence (1st Year CGPA)</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact">
+            <h2>Contact</h2>
+            <div class="section-card">
+                <p><strong>Email:</strong> <a href="mailto:konreddyhimasri@gmail.com">konreddyhimasri@gmail.com</a></p>
+                <p><strong>GitHub:</strong> <a target="_blank" rel="noopener"
+                        href="https://github.com/konreddyhimasri">github.com/konreddyhimasri</a></p>
+                <p><strong>LinkedIn:</strong> <a target="_blank" rel="noopener"
+                        href="https://www.linkedin.com/in/konreddy-himasri/">linkedin.com/in/konreddy-himasri</a></p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">© 2025 Konreddy Himasri · Light/Dark theme · GitHub Pages ready</div>
+    </footer>
+
+    <script>
+        // Theme toggle with localStorage
+        const toggleBtn = document.getElementById('themeToggle');
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const saved = localStorage.getItem('theme');
+        const initial = saved || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', initial);
+        toggleBtn.textContent = initial === 'dark' ? '☀️' : '🌙';
+
+        toggleBtn.addEventListener('click', () => {
+            const current = document.documentElement.getAttribute('data-theme');
+            const next = current === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            localStorage.setItem('theme', next);
+            toggleBtn.textContent = next === 'dark' ? '☀️' : '🌙';
+        });
+    </script>
+</body>
+
+</html>
